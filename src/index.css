@@ -1,0 +1,279 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom scrollbar for light theme */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 6px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* 3D and Light Theme Surfaces */
+.bg-light-mesh {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.05) 0px, transparent 60%);
+}
+
+/* 3D Isometric Floor Grid */
+.grid-3d-floor {
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, transparent 75%);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.04), 0 0 0 1px rgba(226, 232, 240, 0.6);
+}
+
+/* 3D Tactile Card */
+.card-3d {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 
+    0 2px 4px rgba(15, 23, 42, 0.02),
+    0 10px 25px -5px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.card-3d:hover {
+  transform: translateY(-5px);
+  border-color: #86efac;
+  box-shadow: 
+    0 20px 35px -8px rgba(15, 23, 42, 0.09),
+    0 6px 15px -4px rgba(16, 185, 129, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+/* 3D Elevated Feature Card (Deep multi-layered shadow) */
+.card-3d-deep {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.03),
+    0 20px 40px -10px rgba(15, 23, 42, 0.07),
+    0 0 0 1px rgba(241, 245, 249, 1),
+    inset 0 2px 0 rgba(255, 255, 255, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-3d-deep:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: #34d399;
+  box-shadow: 
+    0 25px 50px -12px rgba(16, 185, 129, 0.15),
+    0 8px 20px -6px rgba(15, 23, 42, 0.08),
+    inset 0 2px 0 rgba(255, 255, 255, 1);
+}
+
+/* 3D Button Style - Physical Extruded Mechanical Feel */
+.btn-3d-primary {
+  background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 0.95rem;
+  box-shadow: 
+    0 5px 0 #047857,
+    0 10px 20px -2px rgba(16, 185, 129, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transition: all 0.12s ease;
+  transform: translateY(0);
+}
+
+.btn-3d-primary:hover {
+  background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+  transform: translateY(2px);
+  box-shadow: 
+    0 3px 0 #047857,
+    0 8px 16px -2px rgba(16, 185, 129, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-3d-primary:active {
+  transform: translateY(5px);
+  box-shadow: 
+    0 0 0 #047857,
+    0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.btn-3d-secondary {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 800;
+  border-radius: 0.95rem;
+  border: 1px solid #cbd5e1;
+  box-shadow: 
+    0 4px 0 #94a3b8,
+    0 8px 16px -2px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 #ffffff;
+  transition: all 0.12s ease;
+  transform: translateY(0);
+}
+
+.btn-3d-secondary:hover {
+  background: #f8fafc;
+  color: #059669;
+  border-color: #94a3b8;
+  transform: translateY(2px);
+  box-shadow: 
+    0 2px 0 #94a3b8,
+    0 5px 10px -1px rgba(15, 23, 42, 0.1);
+}
+
+.btn-3d-secondary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 #94a3b8;
+}
+
+/* 3D floating pill / badge */
+.badge-3d {
+  background: #ffffff;
+  box-shadow: 
+    0 4px 12px rgba(15, 23, 42, 0.08), 
+    0 1px 3px rgba(15, 23, 42, 0.05), 
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* 3D Embossed Stamp */
+.stamp-3d {
+  border: 2px dashed #059669;
+  border-radius: 12px;
+  transform: rotate(-6deg);
+  box-shadow: 
+    0 6px 14px -2px rgba(5, 150, 105, 0.25),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Text Gradients optimized for light mode */
+.gradient-text {
+  background: linear-gradient(135deg, #0f172a 0%, #065f46 55%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-emerald-text {
+  background: linear-gradient(135deg, #047857 0%, #059669 50%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-amber-text {
+  background: linear-gradient(135deg, #b45309 0%, #d97706 60%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 3D Perspective and Z-depth helpers */
+.perspective-container {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.translate-z-10 {
+  transform: translateZ(10px);
+}
+.translate-z-20 {
+  transform: translateZ(20px);
+}
+.translate-z-30 {
+  transform: translateZ(30px);
+}
+.translate-z-40 {
+  transform: translateZ(40px);
+}
+.translate-z-50 {
+  transform: translateZ(50px);
+}
+
+/* Floating 3D Keyframe Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) translateZ(30px);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg) translateZ(40px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) translateZ(30px);
+  }
+  50% {
+    transform: translateY(12px) rotate(-2deg) translateZ(40px);
+  }
+}
+
+@keyframes floatCoin {
+  0%, 100% {
+    transform: translateY(0px) rotateY(0deg) rotateZ(3deg);
+  }
+  50% {
+    transform: translateY(-15px) rotateY(180deg) rotateZ(-3deg);
+  }
+}
+
+.float-1 {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.float-2 {
+  animation: floatReverse 6s ease-in-out infinite;
+}
+
+.float-coin {
+  animation: floatCoin 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Continuous Horizontal Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
